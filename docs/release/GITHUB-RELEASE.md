@@ -2,7 +2,7 @@
 
 ## バージョンの管理
 
-- **リリースは Ver.1.0.0 から開始**。GitHubのタグは `v1.0.0`。次回以降は配布内容に応じて [release/version.json](../../release/version.json) の `version` を更新する。
+- **リリースは Ver.1.0.0 から開始**。現在のGitHubタグは `v1.0.1`（導入ガイドの更新）。拡張とWindowsツールの版は変更していない。次回以降は配布内容に応じて [release/version.json](../../release/version.json) の `version` を更新する。
 - Chrome拡張（現在 `0.5.14`）とWindowsホスト・連携設定ツール（現在 `0.5.13`）にはそれぞれのバージョンを使う。タグに合わせて書き換えない。ZIPの名前には、実際に収録したコンポーネントのバージョンを残す。
 - GitHub ReleaseのAssetsは以下3 ZIPとそれぞれの `.zip.sha256` の計6件。`build.json` とGitHubが自動生成するSource codeは配布ファイルに含めない。
 
@@ -17,7 +17,7 @@
 Windows x64、PowerShell 7、.NET 10 SDKが必要。`signtool.exe` や署名証明書は不要。ストア版用ホストには [release/store.json](../../release/store.json) の公式ストアIDを自動で使う。手入力は不要。仮IDで作る `-LocalTest` はGitHub下書きに登録できない。
 
 1. 配布対象をコミットして、作業ツリーをクリーンにする。`.\dual\Release-Distribution.ps1`（`dual` フォルダ内なら `.\Release-Distribution.ps1`）を実行し、日本語メニューで **3：未署名の配布候補** を選ぶ。ストアに登録済みの同じ版がある場合は、アップロードした元ZIPを入力する。
-2. `release/v1.0.0-unsigned/` に、拡張単体、公式ID固定のWindows連携ツール、Devバンドルと各SHA-256を出力する。`.\dual\Release-Distribution.ps1 -Mode Check -Unsigned` で再照合できる。実際のストア版とWindows単体ZIPの組み合わせ、およびDevバンドルをそれぞれ実機で確認する。
+2. `release/v1.0.1-unsigned/` に、拡張単体、公式ID固定のWindows連携ツール、Devバンドルと各SHA-256を出力する。`.\dual\Release-Distribution.ps1 -Mode Check -Unsigned` で再照合できる。実際のストア版とWindows単体ZIPの組み合わせ、およびDevバンドルをそれぞれ実機で確認する。
 3. ビルド対象のコミットをGitHubへpushし、`gh auth login` でログインしてから、以下を実行する。下書きには3 ZIPと3ハッシュだけを添付し、リリースノートにWindowsバイナリが未署名であることを自動追記する。既存Releaseは上書きしない。
 
 ```powershell
@@ -55,11 +55,11 @@ if ($StoreZip) { $Build.StoreZip = $StoreZip }
 
 署名を付ける対象は、連携設定ツールEXE・ホストEXE・ホストDLL。公式ID固定版と開発者モード版を別々にビルドし、それぞれ署名とタイムスタンプを確認してから圧縮する。`-StoreZip` 指定時はビルドした拡張と全内容を照合し、一致する登録済みZIPをバイト単位でそのまま使う。不一致なら停止する。
 
-完成品は `release/v1.0.0/` に保存される。既存出力は上書きしない。別の場所で再ビルドする場合は `-OutputRoot` に出力ルートを指定する（末尾にタグのフォルダが作られる）。`-Mode Check` で既存セットのハッシュと署名をオフラインで再確認できる。署名の信頼性確認には、端末の設定により証明書の失効情報取得が必要になることがある。
+完成品は `release/v1.0.1/` に保存される。既存出力は上書きしない。別の場所で再ビルドする場合は `-OutputRoot` に出力ルートを指定する（末尾にタグのフォルダが作られる）。`-Mode Check` で既存セットのハッシュと署名をオフラインで再確認できる。署名の信頼性確認には、端末の設定により証明書の失効情報取得が必要になることがある。
 
 ### 署名前のローカル試行
 
-署名と公式IDが未準備なら、仮IDによる未署名の試行が可能。`-LocalTest` は `release/v1.0.0-local/` に分離し、GitHub下書き登録にも使用できない。仮ID固定の連携ZIPは公式ストア版での動作確認に使わない。
+署名と公式IDが未準備なら、仮IDによる未署名の試行が可能。`-LocalTest` は `release/v1.0.1-local/` に分離し、GitHub下書き登録にも使用できない。仮ID固定の連携ZIPは公式ストア版での動作確認に使わない。
 
 ```powershell
 .\dual\Release-Distribution.ps1 -LocalTest
@@ -78,3 +78,16 @@ $Repository = 'signak/streaming-snap-tool'
 ハッシュ・署名を再確認し、リモートに同じコミットが存在することと、既存タグが別コミットを指していないことを照合する。[GitHub CLIの下書き登録](https://cli.github.com/manual/gh_release_create)で、そのコミットを対象にZIPとハッシュ6件だけを添付する。任意のリリースノートは `-NotesFile` で指定できる。`-Mode BuildAndDraft` は第1・第2手順を連続実行する。既存Releaseには変更を加えない。通信エラー後は途中まで下書きが作られていないか、再実行前にGitHubのReleases画面で確認する。
 
 **一般公開は手動。** 正式ストア版と署名済み公式ホスト、Devバンドルの組み合わせをそれぞれ実機で確認する。REL-02を満たし、下書きの対象コミット・6添付・ストアへのリンク・Windowsの前提条件を見てから公開する。スクリプトはコミット、push、ストア提出、一般公開を行わない。
+
+## 古い公開Releaseを取り下げる
+
+旧版のダウンロードを止めたい場合は、新版の公開と添付ファイルの確認後に、旧Releaseだけを削除する。旧タグは履歴として残し、新版に使い回さない。削除すると旧Releaseの添付ファイルを利用できなくなるが、既にダウンロードされたZIPや利用者の端末にあるファイルは消えない。
+
+```powershell
+$Repository = 'signak/streaming-snap-tool'
+$OldTag = 'v1.0.0'
+gh release view $OldTag --repo $Repository
+gh release delete $OldTag --repo $Repository
+```
+
+削除前に対象を確認し、必要なら旧添付を控える。`--cleanup-tag` や `--yes` は付けず、確認プロンプトで判断する。[GitHub CLIの削除手順](https://cli.github.com/manual/gh_release_delete)
