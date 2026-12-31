@@ -7,7 +7,7 @@ Chromeで再生中の動画から、撮影を許可された場面をPNGで1枚�
 **現在はストア未公開です。** 正式配布では、[GitHub Releases](https://github.com/signak/streaming-snap-tool/releases) の各版に拡張ZIP、Windows連携ツール、開発者モード同梱版を揃えます。通常は公式Chromeウェブストア版を使ってください。Chrome内の操作で保存するだけなら、Windowsホストは不要です。
 
 - **拡張だけをZIPで入手する**：`-chrome-store.zip` は拡張のみです。GitHubから入手したZIPは、展開してChromeのデベロッパー モードで読み込みます。
-- **ストア版でWindows連携も使う**：公式拡張に対応した `-windows-host-x64-store-linked.zip` が Releases に公開されたら取得してください。ローカル検証用ZIPとは別です。
+- **ストア版でWindows連携も使う**：公式拡張に対応した `windows-host-*-linked.zip` が Releases に公開されたら取得してください。ローカル検証用ZIPとは別です。Windows版が未署名の場合はリリースノートに記載します。Windowsで実行できなければChrome拡張単体を使えます。
 - **手元で試す**：`-developer-mode-bundle.zip` が配布されている場合は、すべて展開して同梱のREADMEに沿ってください。Chromeのデベロッパー モードで `extension/` を読み込みます。Windows連携ツールは必要な場合だけ使います。
 
 Chrome拡張は Chrome 140 以降が必要です。Windows連携は Windows 11 x64 と [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) の最新修正版 が必要です。

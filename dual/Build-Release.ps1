@@ -1,13 +1,20 @@
 [CmdletBinding()]
-param([string]$OutputFolder = (Join-Path $PSScriptRoot '..\release'), [switch]$ChromeOnly, [switch]$WindowsOnly, [string]$StoreExtensionId)
+param([string]$OutputFolder = (Join-Path $PSScriptRoot '..\release'), [switch]$ChromeOnly, [switch]$WindowsOnly, [string]$StoreExtensionId,
+      [string]$SignTool, [string]$SigningThumbprint, [string]$TimestampUrl)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 if ($ChromeOnly -and $WindowsOnly) { throw 'Choose at most one package selector' }
 if ($StoreExtensionId -and ($ChromeOnly -or $StoreExtensionId -cnotmatch '\A[a-p]{32}\z')) {
     throw 'Specify the official Chrome Web Store extension ID only for a Windows build'
 }
+$signing = $SignTool -or $SigningThumbprint -or $TimestampUrl
+if ($signing -and ($ChromeOnly -or !$SignTool -or $SigningThumbprint -notmatch '\A[0-9a-fA-F]{40}\z' -or
+    $TimestampUrl -notmatch '\Ahttps?://\S+\z')) {
+    throw 'Windows signing requires SignTool, a 40-hex certificate thumbprint, and an RFC 3161 timestamp URL'
+}
+if ($signing) { $SignTool = (Get-Command $SignTool -CommandType Application -ErrorAction Stop).Source }
 $storeBuild = @()
-if ($StoreExtensionId) { $storeBuild += "-p:StoreExtensionId=$StoreExtensionId" }
+$storeBuild += "-p:StoreExtensionId=$StoreExtensionId"
 $targets = @()
 if (!$WindowsOnly) {
     $manifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'extension\manifest.json') -Raw | ConvertFrom-Json
@@ -53,6 +60,18 @@ foreach ($file in $extension) { $extensionMap[$file] = Join-Path (Join-Path $PSS
 $hostMap = @{ 'StreamSnapSetup.exe' = (Join-Path $setupBuild 'StreamSnapSetup.exe'); 'README.md' = (Join-Path $PSScriptRoot 'windows-host-readme.md') }
 foreach ($file in @('StreamSnapHost.exe','StreamSnapHost.dll','StreamSnapHost.deps.json','StreamSnapHost.runtimeconfig.json')) {
     $hostMap["dist/host/$file"] = Join-Path $hostBuild $file
+}
+if ($signing) {
+    foreach ($key in @('StreamSnapSetup.exe','dist/host/StreamSnapHost.exe','dist/host/StreamSnapHost.dll')) {
+        $binary = $hostMap[$key]
+        & $SignTool sign /sha1 $SigningThumbprint /fd SHA256 /tr $TimestampUrl /td SHA256 $binary
+        if ($LASTEXITCODE -ne 0) { throw "Signing failed: $key" }
+        & $SignTool verify /pa /tw $binary
+        if ($LASTEXITCODE -ne 0) { throw "Signature verification failed: $key" }
+        $signature = Get-AuthenticodeSignature -LiteralPath $binary
+        if ($signature.Status -ne 'Valid' -or !$signature.TimeStamperCertificate -or
+            $signature.SignerCertificate.Thumbprint -ne $SigningThumbprint) { throw "Unverified signature or timestamp: $key" }
+    }
 }
 function New-CheckedZip([string]$Path, [hashtable]$Files) {
     $zip = [IO.Compression.ZipFile]::Open($Path,[IO.Compression.ZipArchiveMode]::Create)

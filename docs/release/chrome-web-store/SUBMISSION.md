@@ -69,7 +69,7 @@ Chrome拡張だけでも動作しますが、Chromeが手前になくてもホ�
 | ストアアイコン | [store-icon-128.png](store-icon-128.png)、128×128のPNG。提出ZIPに含まれる同一画像。外周の透明余白はGoogleのデザイン推奨値（四辺16 px）より少ない。 |
 | 必須スクリーンショット | [01-extension-settings-ja.jpg](01-extension-settings-ja.jpg)、1280×800。提出候補 v0.5.14 の日本語設定画面を隔離Chromeで撮影。アカウント・個人データを含まない |
 | 任意素材 | 小さいプロモーション画像 440×280、マーキー画像 1400×560、紹介動画。今回の準備対象外 |
-| Windows連携の別配布 | 公式ID確定後に `-StoreExtensionId` 付きで組み立てた `*-windows-host-x64-store-linked.zip` と `.sha256` をGitHub Releasesへ。ストアへはアップロードしない |
+| Windows連携の別配布 | [リリーススクリプト](../GITHUB-RELEASE.md)で公式ID固定にして作成する `windows-host-*-linked.zip` と `.sha256` をGitHub Releasesへ。ストアへはアップロードしない |
 
 ## 提出前の残作業
 
@@ -78,6 +78,6 @@ Chrome拡張だけでも動作しますが、Chromeが手前になくてもホ�
 - [ ] GitHubの公開範囲・リポジトリ名・問い合わせ先・ライセンス方針を確定する。公開用README、配布ZIP、プライバシー方針の最終版を用意する。
 - [ ] 公開したプライバシー方針・問い合わせ先・Windowsホスト配布先・デモ動画の各URLをログアウト状態で確認し、該当する欄に入れる。
 - [ ] [Developer Dashboard](https://chrome.google.com/webstore/devconsole) で拡張ZIP、掲載情報、プライバシー、配布設定を入力。公式の項目と提出版を照合してから審査へ提出する。
-- [ ] ストア版の公式IDでWindows公開候補をビルドし、署名方針を決める。公式版を使い、模擬動画で単体とWindows連携を確認する。
+- [ ] ストア版の公式IDでWindows公開候補をビルドし、未署名の場合はGitHubのリリースノートで明示する。公式版を使い、模擬動画で単体とWindows連携を確認する。
 
 公式資料：[掲載情報](https://developer.chrome.com/docs/webstore/cws-dashboard-listing)／[画像要件](https://developer.chrome.com/docs/webstore/images)／[プライバシー欄](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy)／[ローカル処理とプライバシーポリシー](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq)／[審査用テスト手順](https://developer.chrome.com/docs/webstore/cws-dashboard-test-instructions)／[開発者アカウント](https://developer.chrome.com/docs/webstore/register/)／[GitHub Releasesへのリンク](https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases)

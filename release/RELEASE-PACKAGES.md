@@ -18,7 +18,7 @@ ZIPごとのSHA-256は同名の `.zip.sha256` に記載。
 
 ## GitHubへの一般配布セット
 
-各タグに拡張ZIP・公式ストアID組込み済みWindowsホストZIP・開発者モード同梱ZIPと、それぞれの `.zip.sha256` をまとめます。Windowsホスト単体とDevバンドル内のホストは対象IDが異なり、公開用はどちらも署名済みのバイナリを使用します。上表はローカル検証用の実物一覧であり、一般配布用セットとは別です。[作成・公開手順](../docs/release/GITHUB-RELEASE.md)
+リリース番号は [version.json](version.json) で独立管理し、初回は v1.0.0 です。各タグに拡張ZIP・公式ストアID組込み済みの Windows ホスト（windows-host-*-linked.zip）・開発者モード同梱ZIPと、それぞれの `.zip.sha256` をまとめます。Windowsホスト単体とDevバンドル内のホストは対象IDが異なり、未署名の公開候補は -Unsigned を指定し、リリースノートに未署名と明記します。上表はローカル検証用の実物一覧であり、一般配布用セットとは別です。[作成・公開手順](../docs/release/GITHUB-RELEASE.md)
 
 ## 公開担当者の入口
 
@@ -27,4 +27,4 @@ ZIPごとのSHA-256は同名の `.zip.sha256` に記載。
 - [GitHub用 利用者README](../README.md) ／ [開発者README](../README.dev.md)
 - [公開前セキュリティレビュー](../docs/security/PRE_RELEASE_REVIEW.md)
 
-次は、ストアダッシュボードに拡張だけを下書き登録し、公式IDを取得する段階です。審査・配布には公開URLと申告内容を確定してください。Windows連携の一般配布には、公式IDを組み込んだホスト、署名、実際のストア版との動作確認も必要です。
+公式IDは [store.json](store.json) に登録済みです。ストアダッシュボードに添付するのは拡張ZIPだけです。審査・配布には公開URLと申告内容を確定してください。Windows連携の一般配布には、公式IDを組み込んだホストと実際のストア版との動作確認が必要です。未署名の場合はその旨を明記します。

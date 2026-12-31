@@ -16,6 +16,7 @@
 
 # Generated releases: upload only intended assets through Releases
 /release/_old/
+/release/v[0-9]*/
 /release/streaming-snap-tool-*/
 /release/*.zip
 /release/*.zip.sha256

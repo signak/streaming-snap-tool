@@ -52,11 +52,11 @@ node test/server.cjs
 - **Chrome Web Store**：`*-chrome-store.zip`。直下に `manifest.json` があり、Windowsホスト・登録ツールは含めません。
 - **Windowsのローカル検証**：`*-windows-host-x64.zip`。同じ開発用拡張IDで既存の登録を維持して確認できます。一般配布には使いません。
 - **開発者モード同梱版**：上記2つのローカル検証用ZIPを作成・検証したあと、`.\dual\Build-DeveloperBundle.ps1` で `*-developer-mode-bundle.zip` を作成します。`extension/` と `windows-host/` に分けて同梱します。導入案内は [docs/release/developer-mode](docs/release/developer-mode) にあり、`README.ai.md` は利用者がZIPをAIへ添付したときの参照用です。同梱版はストアに提出しません。
-- **公開用Windowsホスト（GitHub Releases等）**：公式ストアIDが確定後、`$storeId = Read-Host 'Chrome ウェブストアの公式拡張機能ID'`、`.\dual\Build-Release.ps1 -WindowsOnly -StoreExtensionId $storeId` の順に実行します。生成される `*-windows-host-x64-store-linked.zip` と `.sha256` が対象で、Chrome拡張は含めません。登録ツールとホストはいずれも、そのID以外を受け付けません。Windowsの署名は別工程です。公開前にEXEへ署名・タイムスタンプを施し、署名済みファイルでZIPを作り直したうえでSHA-256を付けます。未署名の検証ZIPは公開用ではありません。
+- **公開用の配布と下書き登録**：[GitHub Releasesの手順](docs/release/GITHUB-RELEASE.md)の `dual/Release-Distribution.ps1` を実行します。ストアID固定版と開発者モード版のWindowsホストをパッケージ化し、拡張と合わせて3種にまとめます。
 - 展開後のWindows検証には `StreamSnapSetup.exe --self-test`、`--self-test-lifecycle`、`dist\host\StreamSnapHost.exe --check-settings-ui` を使えます。運用環境のレジストリや個人の撮影先ではなく、隔離先で確認します。
 - Chrome拡張とホストは別々にバージョンを管理しています。現行の検証候補はChrome v0.5.14、Windows v0.5.13。変更に合わせて、マニフェストまたは2つのWindowsプロジェクトの版、配布案内、試験を揃えます。一般公開前には [セキュリティレビュー](docs/security/PRE_RELEASE_REVIEW.md) の対応を確認してください。
 
-GitHubの各公開Releaseには、拡張・公式ストア版向けWindowsホスト・開発者モード同梱版の3種とそれぞれのハッシュをまとめます。ホスト単体とDevバンドルでは許可する拡張IDが異なります。署名済みの各ホストを用いる公開工程は [GitHub Releasesの配布手順](docs/release/GITHUB-RELEASE.md) を参照してください。
+GitHubのタグは拡張・Windowsホストと独立し、[release/version.json](release/version.json) で管理します（初回は v1.0.0）。各公開Releaseには、拡張・公式ストア版向けWindowsホスト・開発者モード同梱版の3種とそれぞれのハッシュをまとめます。ホスト単体は [release/store.json](release/store.json) の公式IDを使用し、Devバンドルのホストは公式IDで固定しません。未署名で配布する場合は明示的に -Unsigned を指定します。公開工程は [GitHub Releasesの配布手順](docs/release/GITHUB-RELEASE.md) を参照してください。
 
 提出・配布の順序は [ストア登録・公開手順](docs/release/chrome-web-store/REGISTER.md) と [配布物一覧](release/RELEASE-PACKAGES.md) を参照してください。
 
