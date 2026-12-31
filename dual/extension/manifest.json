@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "ライブSS撮影ツール",
-  "version": "0.5.12",
+  "name": "Streaming Snap Tool",
+  "version": "0.5.14",
   "minimum_chrome_version": "140",
-  "description": "選択した動画をChrome拡張単体・Windows連携のいずれかでPNGに保存",
+  "description": "再生している動画の任意のフレームをPNGに保存する",
   "permissions": [
     "activeTab",
     "scripting",

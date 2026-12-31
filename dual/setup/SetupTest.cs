@@ -170,14 +170,14 @@ internal static partial class Program
             Directory.CreateDirectory(unpacked);
             Directory.CreateDirectory(stored);
             File.WriteAllText(first, manifest);
-            File.WriteAllText(second, """{"name":"ライブSS撮影ツール"}""");
+            File.WriteAllText(second, """{"name":"Streaming Snap Tool"}""");
             File.WriteAllText(pref, JsonSerializer.Serialize(new
             {
                 extensions = new { settings = new Dictionary<string, object> {
                     [id] = new { path = unpacked }, [another] = new { path = Path.Combine(another, "0.5.2_0") } } }
             }));
             bool single = ExtensionDiscovery.Find(data).SequenceEqual([id]);
-            File.WriteAllText(second, manifest);
+            File.WriteAllText(second, manifest.Replace("ライブSS撮影ツール", "Streaming Snap Tool", StringComparison.Ordinal));
             bool multiple = ExtensionDiscovery.Find(data).SequenceEqual([id, another]);
             File.WriteAllText(pref, "{");
             return single && multiple && ExtensionDiscovery.Find(data).Length == 0;

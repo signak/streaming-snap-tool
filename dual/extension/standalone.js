@@ -76,7 +76,7 @@ async function saveChromePng({png,width,height},epoch,capture) {
       return;
     }
     const now = new Date().toISOString().replace(/[:.]/g,'-');
-    const name = 'ライブSS/stream-' + now + '-' + crypto.randomUUID() + '.png';
+    const name = 'SnapedPictures/stream-' + now + '-' + crypto.randomUUID() + '.png';
     await badge('STOP','Chromeで保存中です。',{
       heading:'前の画像を保存中です',
       cause:'前の保存が終わるまで、次の撮影はできません。',

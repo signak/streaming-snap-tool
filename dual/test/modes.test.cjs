@@ -84,7 +84,7 @@ test('default Chrome-only, split pane, original 4K frame, download subfolder and
   const x=app(); await x.pin(); x.select(4); await x.press();
   assert.equal(x.session.target.title,'模擬動画A');
   assert.equal(x.outputs.length,1);
-  assert.match(x.outputs[0].filename,/^ライブSS\/stream-.+\.png$/);
+  assert.match(x.outputs[0].filename,/^SnapedPictures\/stream-.+\.png$/);
   assert.equal(x.outputs[0].saveAs,false);
   assert.equal(x.badges.at(-1),'PNG');
   assert.equal(x.calls.includes('connect'),false);

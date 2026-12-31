@@ -59,7 +59,7 @@ internal static class ExtensionDiscovery
     {
         using var doc = Read(manifest);
         var root = doc?.RootElement ?? default;
-        return Text(Property(root, "name")) == "ライブSS撮影ツール"
+        return (Text(Property(root, "name")) is "Streaming Snap Tool" or "ライブSS撮影ツール")
             && Text(Property(Property(root, "background"), "service_worker")) == "worker.js"
             && Text(Property(Property(root, "action"), "default_popup")) == "popup.html"
             && Property(Property(root, "commands"), "capture-frame").ValueKind == JsonValueKind.Object

@@ -4,8 +4,9 @@ Chromeで再生中の動画から、撮影を許可された場面をPNGで1枚�
 
 ## 入手する
 
-**現在はストア未公開です。** ストア公開後は「ライブSS撮影ツール」をインストールしてください。Chrome内の操作で保存するだけなら、Windowsホストは不要です。
+**現在はストア未公開です。** 正式配布では、[GitHub Releases](https://github.com/signak/streaming-snap-tool/releases) の各版に拡張ZIP、Windows連携ツール、開発者モード同梱版を揃えます。通常は公式Chromeウェブストア版を使ってください。Chrome内の操作で保存するだけなら、Windowsホストは不要です。
 
+- **拡張だけをZIPで入手する**：`-chrome-store.zip` は拡張のみです。GitHubから入手したZIPは、展開してChromeのデベロッパー モードで読み込みます。
 - **ストア版でWindows連携も使う**：公式拡張に対応した `-windows-host-x64-store-linked.zip` が Releases に公開されたら取得してください。ローカル検証用ZIPとは別です。
 - **手元で試す**：`-developer-mode-bundle.zip` が配布されている場合は、すべて展開して同梱のREADMEに沿ってください。Chromeのデベロッパー モードで `extension/` を読み込みます。Windows連携ツールは必要な場合だけ使います。
 
@@ -16,7 +17,7 @@ Chrome拡張は Chrome 140 以降が必要です。Windows連携は Windows 11 x
 1. 拡張の「設定・使い方」から「Chromeダウンロードを許可」を押します。
 2. 動画を再生し、拡張メニューで「このタブの動画を撮影」を押します。このボタンは撮影対象を指定します。対象のタブ名が表示されます。
 3. 「今すぐ撮影」または Chrome内の撮影キー（既定は `Ctrl+Shift+1`）で保存します。
-4. Chromeのダウンロード先にある「ライブSS」フォルダでPNGを確認します。
+4. Chromeのダウンロード先にある「SnapedPictures」フォルダでPNGを確認します。旧版で保存した画像は、元のフォルダに残ります。
 
 Chromeが保存先を毎回尋ねる場合は、「設定・使い方」→「Chromeのダウンロード設定」で「ダウンロード前に各ファイルの保存場所を確認する」を確認してください。オフにすると、この拡張以外のChromeダウンロードにも適用されます。
 
