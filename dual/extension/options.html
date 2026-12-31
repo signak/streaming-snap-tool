@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ライブSS撮影ツールの設定</title>
+<link rel="stylesheet" href="options.css">
+<main>
+  <header><img src="icons/icon32.png" width="32" height="32" alt=""><h1>ライブSS撮影ツールの設定</h1></header>
+  <section aria-labelledby="guide-heading">
+    <h2 id="guide-heading">使い方</h2>
+    <ol>
+      <li>拡張単体で使う場合は、Chromeのダウンロードを許可します。</li>
+      <li>動画を再生し、ツールバーの拡張から「このタブの動画を撮影」を選びます。</li>
+      <li>「今すぐ撮影」か、撮影キーで1枚保存します。キーと保存先は下のリンクから変更できます。</li>
+    </ol>
+    <p>拡張単体モードでは、Chromeのダウンロード先にある「ライブSS」フォルダに保存します。<br>毎回の保存ダイアログが不要なら、「Chromeのダウンロード設定」を開き、「ダウンロード前に各ファイルの保存場所を確認する」をオフにしてください。この設定は、ほかのChromeダウンロードにも適用されます。</p>
+    <ul class="settings-links">
+      <li><a id="shortcuts-link" href="chrome://extensions/shortcuts">Chromeの撮影キー設定</a></li>
+      <li><a id="downloads-link" href="chrome://settings/downloads">Chromeのダウンロード設定</a></li>
+    </ul>
+    <p id="settings-link-status" role="status"></p>
+  </section>
+  <section aria-labelledby="mode-heading">
+    <h2 id="mode-heading">撮影モード</h2>
+    <form id="mode-form">
+      <fieldset id="mode-controls" disabled>
+        <legend>使うモードを選ぶ</legend>
+        <label><input type="radio" name="captureMode" value="standalone" checked>
+          <strong>Chrome拡張単体</strong></label>
+        <p>Windows側の登録は不要。Chromeの撮影キー（既定は Ctrl+Shift+1）で、Chromeのダウンロード先の「ライブSS」フォルダに保存します。</p>
+        <label><input type="radio" name="captureMode" value="windows">
+          <strong>Windows連携</strong></label>
+        <p>別配布のWindowsホストを導入した場合だけ選びます。撮影キーと保存先はWindows側で設定します。</p>
+        <button type="submit">選んだモードを保存</button>
+      </fieldset>
+    </form>
+    <p id="mode-status" role="status">現在の設定を確認しています。</p>
+    <details>
+      <summary>Windowsホストの登録に使う拡張機能ID</summary>
+      <p>別配布のホストZIPを展開して StreamSnapSetup.exe を開きます。IDが自動表示されない場合は、ここでコピーして貼り付けてください。</p>
+      <div class="actions">
+        <input id="extension-id" aria-label="拡張機能ID" size="34" readonly>
+        <button id="copy-extension-id" type="button">拡張機能IDをコピー</button>
+      </div>
+      <p id="copy-status" role="status"></p>
+    </details>
+    <p id="download-status" role="status">保存許可を確認しています。</p>
+    <button id="allow-downloads" type="button" disabled>Chromeダウンロードを許可</button>
+  </section>
+  <section aria-labelledby="zaiko-heading">
+  <h2 id="zaiko-heading">ZAIKOの撮影許可</h2>
+  <p>ZAIKOの埋込みプレーヤーへのアクセスを有効化・無効化します。有効化した際も、主催者が静止画の保存を許可している公演にのみ使用してください。ここで追加されるアクセス先は <code>live.zaiko.services</code> のみです。</p>
+  <p id="status" role="status">現在の許可を確認しています。</p>
+  <div class="actions">
+    <button id="allow" type="button" disabled>ZAIKOの撮影を有効化する</button>
+    <button id="remove" type="button" disabled>無効化する</button>
+  </div>
+  </section>
+</main>
+<script src="options.js"></script>
+</html>

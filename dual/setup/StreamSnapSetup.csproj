@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework>
+  <UseWindowsForms>true</UseWindowsForms><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+  <Version>0.5.12</Version><NuGetAudit>false</NuGetAudit>
+ </PropertyGroup>
+  <PropertyGroup><ApplicationIcon>..\ui\stream-snap.ico</ApplicationIcon></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\ui\SnapUi.cs" Link="SnapUi.cs" />
+    <Compile Include="..\ui\HostControl.cs" Link="HostControl.cs" />
+    <Compile Include="..\ui\StoreIdentity.cs" Link="StoreIdentity.cs" />
+    <EmbeddedResource Include="..\ui\stream-snap.ico" LogicalName="StreamSnap.ico" />
+  </ItemGroup>
+</Project>

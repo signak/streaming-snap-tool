@@ -1,0 +1,9 @@
+<Project>
+  <ItemGroup Condition="'$(StoreExtensionId)' != ''">
+    <AssemblyMetadata Include="StoreExtensionId" Value="$(StoreExtensionId)" />
+  </ItemGroup>
+  <Target Name="ValidateStoreExtensionId" BeforeTargets="PrepareForBuild" Condition="'$(StoreExtensionId)' != ''">
+    <Error Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(StoreExtensionId)', '^[a-p]{32}$')) != 'True'"
+           Text="StoreExtensionId must be the official 32-character Chrome extension ID." />
+  </Target>
+</Project>

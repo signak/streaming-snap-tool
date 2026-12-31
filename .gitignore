@@ -1,0 +1,66 @@
+# Public source repository: private inputs, draft artifacts, and legacy work
+/.agents/
+/captures/
+/docs/development/
+/extension/
+/phase2/
+/phase3/
+/AGENTS.md
+/DONE.md
+/PROGRESS.md
+/StreamCapture_引き継ぎ.md
+/README.ai.md
+/test/worker.test.cjs
+/dual/chrome-store-listing-draft.md
+/dual/privacy-policy-draft.md
+
+# Generated releases: upload only intended assets through Releases
+/release/_old/
+/release/streaming-snap-tool-*/
+/release/*.zip
+/release/*.zip.sha256
+
+# Local build output and editor state
+[Bb]in/
+[Oo]bj/
+[Dd]ist/
+node_modules/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.pdb
+*.cache
+*.exe
+*.dll
+*.msi
+*.nupkg
+*.snupkg
+*.crx
+*.zip
+*.log
+*.tmp
+*.bak
+*.har
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Signing material, credentials, and generated machine registration
+.env
+.env.*
+*.pem
+*.pfx
+*.p12
+*.key
+*.snk
+credentials.json
+client_secret*.json
+secrets.json
+native-host.json
+/settings.json
+
+# Preserve source assets: do not ignore *.png, *.jpg, *.ico, or manifest.json globally.

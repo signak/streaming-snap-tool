@@ -1,0 +1,31 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ライブSS 模擬動画</title>
+<style>body{margin:24px;font:1rem system-ui;color:#182631;background:#f5f7fa}video{display:block;width:min(100%,640px);height:auto;background:#000}</style>
+<h1 id="label">模擬動画</h1><video id="sample-video" autoplay muted playsinline></video><p id="info"></p>
+<script>
+const params = new URL(location.href).searchParams;
+const n = Number(params.get('height') ?? 1080);
+const height = [720,1080,1440,2160].includes(n) ? n : 1080;
+const width = height * 16 / 9;
+const name = params.get('side') === 'B' ? 'B' : 'A';
+const video = document.querySelector('video');
+const canvas = document.createElement('canvas');
+canvas.width = width;
+canvas.height = height;
+const ctx = canvas.getContext('2d');
+let frame = 0;
+function draw() {
+  ctx.fillStyle = name === 'A' ? '#053366' : '#752409';
+  ctx.fillRect(0,0,width,height);
+  ctx.fillStyle = '#ffffff';
+  for (let x=0; x<width; x+=2) ctx.fillRect(x,height-64,1,64);
+  ctx.font = 'bold 144px monospace';
+  ctx.fillText(name + ' #' + String(frame++).padStart(5,'0'), 80,250);
+  ctx.font = '42px monospace';
+  ctx.fillText(width + ' x ' + height,80,350);
+}
+draw();
+video.srcObject = canvas.captureStream(8);
+setInterval(draw, 125);
+document.querySelector('#label').textContent = '模擬動画 ' + name;
+document.querySelector('#info').textContent = '元寸法 ' + width + ' × ' + height + '。下端は1ピクセルごとの白線。';
+</script></html>
